@@ -1,0 +1,17 @@
+{
+  "name": "rewards_mb",
+  "version": "2.0.0",
+  "private": true,
+  "description": "M.B Optics & Eye Care - Customer Rewards (static site, claims shared on WhatsApp)",
+  "workspaces": [
+    "client"
+  ],
+  "scripts": {
+    "dev": "npm --workspace client run dev",
+    "build": "npm --workspace client run build",
+    "preview": "npm --workspace client run preview"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
