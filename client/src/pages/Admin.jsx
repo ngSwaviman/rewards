@@ -60,6 +60,37 @@ export default function Admin() {
     setError('');
   };
 
+  if (!apiConfigured) {
+    return (
+      <div className="page">
+        <section className="page-hero">
+          <div className="container page-hero-inner">
+            <div>
+              <span className="eyebrow eyebrow-light">Staff only</span>
+              <h1>Rewards admin</h1>
+              <p>The admin panel cannot load claims yet.</p>
+            </div>
+          </div>
+        </section>
+        <div className="container narrow">
+          <div className="card form-card">
+            <h2>Server not connected</h2>
+            <p className="muted">
+              Claims are saved in the MBReward database. This page cannot read them until the small
+              rewards server is online.
+            </p>
+            <p className="muted">
+              Ask the rewards manager to start the server, then open this page again.
+            </p>
+            <Link to="/" className="btn btn-primary btn-block">
+              Go back to the rewards home
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (!code) {
     return (
       <div className="page">
@@ -75,11 +106,6 @@ export default function Admin() {
         <div className="container narrow">
           <form className="card form-card" onSubmit={unlock}>
             <h2>Admin code</h2>
-            {!apiConfigured ? (
-              <Alert type="warning">
-                The rewards server is not set up yet. Claims cannot be loaded until it is.
-              </Alert>
-            ) : null}
             {error ? <Alert type="error">{error}</Alert> : null}
             <label className="field">
               <span>Admin code</span>

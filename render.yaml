@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: mb-rewards-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: ADMIN_CODE
+        sync: false
+      - key: MONGODB_DB
+        value: MBReward
+      - key: MONGODB_COLLECTION
+        value: claims
+      - key: ALLOWED_ORIGINS
+        value: https://ngswaviman.github.io
