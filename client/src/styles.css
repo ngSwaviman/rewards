@@ -3913,3 +3913,13 @@ textarea {
 .footer-admin-link::after {
   content: '→';
 }
+
+.admin-header-btn {
+  border-color: var(--gold-400);
+  color: var(--blue-900);
+}
+
+.admin-header-btn:hover {
+  background: rgba(233, 193, 92, 0.18);
+  border-color: var(--gold-400);
+}

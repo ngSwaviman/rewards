@@ -45,6 +45,9 @@ export default function Navbar() {
         </nav>
 
         <div className="header-actions">
+          <Link to="/admin" className="btn btn-outline btn-sm hide-mobile admin-header-btn">
+            Admin
+          </Link>
           <Link to="/submit" className="btn btn-primary btn-sm hide-mobile">
             Submit your order
           </Link>
