@@ -1,0 +1,17 @@
+{
+  "name": "rewards-api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "API that stores M.B Optics rewards claims in MongoDB (database: MBReward)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "start:local": "node --env-file-if-exists=.env index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0"
+  }
+}

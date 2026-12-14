@@ -4,12 +4,14 @@
   "private": true,
   "description": "M.B Optics & Eye Care - Customer Rewards (static site, claims shared on WhatsApp)",
   "workspaces": [
-    "client"
+    "client",
+    "server"
   ],
   "scripts": {
     "dev": "npm --workspace client run dev",
     "build": "npm --workspace client run build",
-    "preview": "npm --workspace client run preview"
+    "preview": "npm --workspace client run preview",
+    "api": "npm --workspace rewards-api run start:local"
   },
   "engines": {
     "node": ">=18"

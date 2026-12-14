@@ -1,6 +1,7 @@
 // All reward data lives in this browser's localStorage and leaves the device
 // only when the customer sends the prefilled WhatsApp message.
 import { CAMPAIGN } from './campaign.js';
+import { syncRecord } from './api.js';
 
 const KEY = 'mb_rewards_v1';
 
@@ -119,6 +120,7 @@ export function createSubmission({ fullName, phone, orderId, platform }) {
   };
 
   write([record, ...read()]);
+  syncRecord(record);
   return record;
 }
 
@@ -128,6 +130,7 @@ export function updateSubmission(id, patch) {
   if (index === -1) return null;
   items[index] = { ...items[index], ...patch };
   write(items);
+  syncRecord(items[index]);
   return items[index];
 }
 

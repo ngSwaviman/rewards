@@ -37,6 +37,9 @@ export default function Footer() {
           <a href={contactUrl()} target="_blank" rel="noreferrer">
             Customer support
           </a>
+          <Link to="/admin" className="footer-admin-link">
+            Admin panel
+          </Link>
         </div>
       </div>
 
